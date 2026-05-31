@@ -1,4 +1,4 @@
-path: data/DFire/data
+path: ../data/DFire/data
 train: train/images
 val: val/images
 test: test/images
