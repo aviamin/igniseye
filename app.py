@@ -17,12 +17,14 @@ def create_app(testing=False):
     app.config["MAX_CONTENT_LENGTH"] = 200 * 1024 * 1024
     app.config["UPLOADS"] = {}
 
-    with open("config.yaml") as f:
+    app_root = Path(__file__).parent
+    with open(app_root / "config.yaml") as f:
         cfg = yaml.safe_load(f)
 
     model = None if testing else YOLO(cfg["model"]["weights"])
     conf_threshold = cfg["model"]["confidence_threshold"]
-    os.makedirs("tmp", exist_ok=True)
+    tmp_dir = app_root / "tmp"
+    os.makedirs(tmp_dir, exist_ok=True)
 
     @app.route("/")
     def index():
@@ -37,14 +39,14 @@ def create_app(testing=False):
         if suffix not in ALLOWED_EXTENSIONS:
             return jsonify({"error": "Unsupported file type. Use .mp4, .avi, or .mov"}), 400
         token = str(uuid.uuid4())
-        tmp_path = f"tmp/{token}{suffix}"
+        tmp_path = str(tmp_dir / f"{token}{suffix}")
         f.save(tmp_path)
         app.config["UPLOADS"][token] = tmp_path
         return redirect(url_for("stream_page", token=token))
 
     @app.route("/stream/<token>")
     def stream_page(token):
-        return render_template("stream.html", token=token)
+        return render_template("stream.html", token=token, conf_threshold=conf_threshold)
 
     @app.route("/stream/<token>/feed")
     def stream_feed(token):
@@ -53,6 +55,8 @@ def create_app(testing=False):
             return "Stream not found", 404
 
         def generate():
+            if model is None:
+                return
             try:
                 for frame in iter_frames(tmp_path):
                     results = model.predict(frame, conf=conf_threshold, verbose=False)
