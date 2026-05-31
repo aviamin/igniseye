@@ -1,0 +1,14 @@
+model:
+  weights: models/best.pt
+  confidence_threshold: 0.5
+  input_size: 640
+
+classes:
+  fire:
+    color: [0, 0, 255]
+  smoke:
+    color: [0, 128, 255]
+
+video:
+  max_upload_mb: 200
+  temp_dir: tmp/

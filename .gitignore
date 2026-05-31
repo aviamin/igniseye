@@ -1,0 +1,20 @@
+# model weights
+*.pt
+*.tflite
+*.onnx
+
+# temp uploads and outputs
+tmp/
+runs/
+
+# dataset (too large to commit)
+data/DFire/
+
+# python
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+
+# results (committed manually as samples)
+results/*.mp4
