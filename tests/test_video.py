@@ -2,7 +2,6 @@ import numpy as np
 import cv2
 import os
 import tempfile
-import pytest
 from utils.video import iter_frames, frame_to_detection_dicts
 
 
@@ -17,18 +16,22 @@ def test_iter_frames_yields_correct_count():
     with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as f:
         path = f.name
     make_test_video(path, n_frames=5)
-    frames = list(iter_frames(path))
-    os.unlink(path)
-    assert len(frames) == 5
+    try:
+        frames = list(iter_frames(path))
+        assert len(frames) == 5
+    finally:
+        os.unlink(path)
 
 
 def test_iter_frames_yields_numpy_arrays():
     with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as f:
         path = f.name
     make_test_video(path, n_frames=3)
-    frames = list(iter_frames(path))
-    os.unlink(path)
-    assert all(isinstance(f, np.ndarray) for f in frames)
+    try:
+        frames = list(iter_frames(path))
+        assert all(isinstance(f, np.ndarray) for f in frames)
+    finally:
+        os.unlink(path)
 
 
 def test_frame_to_detection_dicts_structure():

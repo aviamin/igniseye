@@ -1,8 +1,10 @@
+from collections.abc import Generator
+
 import cv2
 import numpy as np
 
 
-def iter_frames(video_path: str):
+def iter_frames(video_path: str) -> Generator[np.ndarray, None, None]:
     cap = cv2.VideoCapture(video_path)
     try:
         while True:
