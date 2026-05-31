@@ -5,9 +5,9 @@ model:
 
 classes:
   fire:
-    color: [0, 0, 255]
+    color: [0, 0, 255]    # BGR (OpenCV convention) — red
   smoke:
-    color: [0, 128, 255]
+    color: [0, 128, 255]  # BGR (OpenCV convention) — orange
 
 video:
   max_upload_mb: 200

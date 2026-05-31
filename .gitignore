@@ -13,8 +13,15 @@ data/DFire/
 # python
 __pycache__/
 *.pyc
-.env
+.env*
 *.egg-info/
+venv/
+.venv/
+dist/
+build/
+*.log
+*.pth
+.DS_Store
 
 # results (committed manually as samples)
 results/*.mp4
