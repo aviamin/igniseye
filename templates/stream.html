@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyroSight — Live Detection</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container stream-container">
+    <header>
+      <h1>PyroSight</h1>
+      <a href="/" class="back-link">← upload another</a>
+    </header>
+
+    <div class="stream-layout">
+      <div class="video-wrapper">
+        <img id="stream" src="/stream/{{ token }}/feed" alt="live detection feed">
+      </div>
+      <div class="sidebar">
+        <div class="legend">
+          <div class="legend-item">
+            <span class="swatch fire-swatch"></span> fire
+          </div>
+          <div class="legend-item">
+            <span class="swatch smoke-swatch"></span> smoke
+          </div>
+        </div>
+        <p class="sidebar-note">bounding boxes drawn in real time<br>confidence threshold: 0.5</p>
+        <p class="sidebar-note future-note">future: Raspberry Pi / drone deployment via TFLite</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyroSight</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PyroSight</h1>
+      <p class="subtitle">aerial wildfire &amp; smoke detection — YOLOv8n</p>
+    </header>
+
+    <form id="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+      <div class="drop-zone" id="drop-zone">
+        <span id="drop-label">[ drop video or click to select ]</span>
+        <input type="file" id="video-input" name="video" accept=".mp4,.avi,.mov" hidden>
+      </div>
+      <p id="filename-display" class="filename"></p>
+      <button type="submit" id="run-btn" disabled>run detection →</button>
+    </form>
+
+    <p class="hint">accepts .mp4 · .avi · .mov — max 200 MB</p>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById("drop-zone");
+    const input = document.getElementById("video-input");
+    const display = document.getElementById("filename-display");
+    const btn = document.getElementById("run-btn");
+
+    dropZone.addEventListener("click", () => input.click());
+
+    input.addEventListener("change", () => {
+      if (input.files[0]) {
+        display.textContent = input.files[0].name;
+        btn.disabled = false;
+      }
+    });
+
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("drag-over");
+    });
+
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag-over"));
+
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("drag-over");
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        input.files = dt.files;
+        display.textContent = file.name;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
