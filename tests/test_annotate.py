@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 from utils.annotate import draw_detections, get_class_color
 
 
@@ -30,6 +29,7 @@ def test_draw_detections_empty_list():
     frame = blank_frame()
     result = draw_detections(frame, [])
     assert result.shape == frame.shape
+    assert np.array_equal(result, frame)
 
 
 def test_draw_detections_does_not_mutate_input():
@@ -37,3 +37,10 @@ def test_draw_detections_does_not_mutate_input():
     original = frame.copy()
     draw_detections(frame, [{"class": "fire", "confidence": 0.85, "box": [50, 50, 150, 150]}])
     np.testing.assert_array_equal(frame, original)
+
+
+def test_draw_detections_modifies_pixels():
+    frame = blank_frame()
+    dets = [{"class": "fire", "confidence": 0.91, "box": [100, 100, 200, 200]}]
+    result = draw_detections(frame, dets)
+    assert not np.array_equal(result, frame)
