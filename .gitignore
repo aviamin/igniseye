@@ -9,6 +9,7 @@ runs/
 
 # dataset (too large to commit)
 data/DFire/
+*.zip
 
 # python
 __pycache__/
