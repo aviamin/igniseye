@@ -4,8 +4,8 @@ from ultralytics import YOLO
 
 def export(weights: str, fmt: str, int8: bool):
     model = YOLO(weights)
-    model.export(format=fmt, int8=int8)
-    print(f"Exported to {fmt} (int8={int8})")
+    out = model.export(format=fmt, int8=int8)
+    print(f"Exported: {out}")
 
 
 if __name__ == "__main__":
