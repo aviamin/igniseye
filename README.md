@@ -26,19 +26,23 @@ Video file → OpenCV frame loop → YOLOv8n inference
 
 ## Results
 
-Trained on the D-Fire dataset (17,195 images, 60 epochs, T4 GPU).
+Trained on the D-Fire dataset (17,195 images, 60 epochs, T4 GPU). Evaluated on held-out test set (4,306 images).
 
 | Metric | All classes | Smoke | Fire |
 |--------|-------------|-------|------|
-| mAP50 | **0.761** | 0.822 | 0.700 |
-| mAP50-95 | **0.442** | 0.508 | 0.376 |
-| Precision | **0.755** | 0.810 | 0.700 |
-| Recall | **0.686** | 0.756 | 0.617 |
+| mAP50 | **0.753** | 0.816 | 0.690 |
+| mAP50-95 | **0.428** | 0.496 | 0.361 |
+| Precision | **0.761** | 0.803 | 0.719 |
+| Recall | **0.684** | 0.763 | 0.605 |
 | Model size (.pt) | 6.2 MB | — | — |
 
 ### Training Curves
 
 ![Training results](assets/results.png)
+
+### Full Training Dashboard
+
+![Training dashboard](assets/training_dashboard.png)
 
 ### Confusion Matrix
 
