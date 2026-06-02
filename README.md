@@ -6,8 +6,6 @@
 ![YOLOv8](https://img.shields.io/badge/model-YOLOv8n-orange?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-> Demo GIF will be added after training. See **Results** for sample frames.
-
 ---
 
 ## How It Works
@@ -24,23 +22,22 @@ Video file → OpenCV frame loop → YOLOv8n inference
 
 ## Results
 
-| Metric | Value |
-|--------|-------|
-| mAP50 | — |
-| Precision | — |
-| Recall | — |
-| Inference speed (CPU) | — |
-| Model size (.pt) | ~6 MB |
-| Model size (.tflite INT8) | ~1.5 MB |
+Trained on the D-Fire dataset (17,195 images, 60 epochs, T4 GPU).
 
-*Metrics will be updated after training completes.*
+| Metric | All classes | Smoke | Fire |
+|--------|-------------|-------|------|
+| mAP50 | **0.761** | 0.822 | 0.700 |
+| mAP50-95 | **0.442** | 0.508 | 0.376 |
+| Precision | **0.755** | 0.810 | 0.700 |
+| Recall | **0.686** | 0.756 | 0.617 |
+| Model size (.pt) | 6.2 MB | — | — |
 
 ---
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/<your-username>/pyrosight.git
+git clone https://github.com/aviamin/pyrosight.git
 cd pyrosight
 pip install -r requirements.txt
 ```
