@@ -9,7 +9,7 @@ def export(weights: str, fmt: str, int8: bool):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Export PyroSight model for deployment.")
+    parser = argparse.ArgumentParser(description="Export IgnisEye model for deployment.")
     parser.add_argument("--weights", default="models/best.pt")
     parser.add_argument("--format", default="tflite", choices=["tflite", "onnx", "coreml"])
     parser.add_argument("--int8", action="store_true", help="INT8 quantization (smaller, faster on Pi)")

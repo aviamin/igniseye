@@ -25,7 +25,7 @@ if __name__ == "__main__":
     parser.add_argument("--epochs", type=int, default=80)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--imgsz", type=int, default=640)
-    parser.add_argument("--name", default="pyrosight_v1")
+    parser.add_argument("--name", default="ignis_v1")
     parser.add_argument("--device", default="", help="cuda device (0,1,2) or '' for auto, 'cpu' to force CPU")
     args = parser.parse_args()
     train(args.data, args.epochs, args.batch, args.imgsz, args.name, args.device)

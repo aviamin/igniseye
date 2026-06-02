@@ -1,4 +1,4 @@
-# PyroSight
+# IgnisEye
 
 **Real-time wildfire and smoke detection using YOLOv8n — built for aerial drone footage.**
 
@@ -14,7 +14,7 @@
 
 ## How It Works
 
-PyroSight fine-tunes a YOLOv8 Nano model on the D-Fire aerial dataset to detect two classes — `fire` and `smoke` — from video footage. Frames are processed in real time through an OpenCV pipeline. A Flask web interface lets you upload a video and watch annotated playback streamed back as MJPEG.
+IgnisEye fine-tunes a YOLOv8 Nano model on the D-Fire aerial dataset to detect two classes — `fire` and `smoke` — from video footage. Frames are processed in real time through an OpenCV pipeline. A Flask web interface lets you upload a video and watch annotated playback streamed back as MJPEG.
 
 ```
 Video file → OpenCV frame loop → YOLOv8n inference
@@ -61,8 +61,8 @@ Trained on the D-Fire dataset (17,195 images, 60 epochs, T4 GPU). Evaluated on h
 ## Quick Start
 
 ```bash
-git clone https://github.com/aviamin/pyrosight.git
-cd pyrosight
+git clone https://github.com/aviamin/ignis-eye.git
+cd ignis-eye
 pip install -r requirements.txt
 ```
 
@@ -91,7 +91,7 @@ git clone https://github.com/gaiasd/DFireDataset.git data/DFire
 python train.py --epochs 80 --batch 16
 
 # copy best weights
-cp runs/detect/pyrosight_v1/weights/best.pt models/best.pt
+cp runs/detect/ignis_v1/weights/best.pt models/best.pt
 ```
 
 Full training notebook: [kaggle.com/code/aviamin/fire-smoke-detection](https://www.kaggle.com/code/aviamin/fire-smoke-detection)

@@ -46,7 +46,7 @@ def detect(video_path: str, output_path: str, config_path: str = "config.yaml"):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run PyroSight inference on a video file.")
+    parser = argparse.ArgumentParser(description="Run IgnisEye inference on a video file.")
     parser.add_argument("--video", required=True, help="Path to input video")
     parser.add_argument("--output", default="results/output.mp4", help="Path to save annotated video")
     parser.add_argument("--config", default="config.yaml", help="Path to config.yaml")
