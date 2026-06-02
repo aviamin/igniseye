@@ -4,8 +4,12 @@
 *.onnx
 
 # temp uploads and outputs
-tmp/
+tmp/*
+!tmp/.gitkeep
 runs/
+
+# test cache
+.pytest_cache/
 
 # dataset (too large to commit)
 data/DFire/
