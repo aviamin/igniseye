@@ -8,6 +8,10 @@
 
 ---
 
+![Demo](assets/demo.gif)
+
+---
+
 ## How It Works
 
 PyroSight fine-tunes a YOLOv8 Nano model on the D-Fire aerial dataset to detect two classes — `fire` and `smoke` — from video footage. Frames are processed in real time through an OpenCV pipeline. A Flask web interface lets you upload a video and watch annotated playback streamed back as MJPEG.
@@ -32,6 +36,22 @@ Trained on the D-Fire dataset (17,195 images, 60 epochs, T4 GPU).
 | Recall | **0.686** | 0.756 | 0.617 |
 | Model size (.pt) | 6.2 MB | — | — |
 
+### Training Curves
+
+![Training results](assets/results.png)
+
+### Confusion Matrix
+
+![Confusion matrix](assets/confusion_matrix.png)
+
+### Precision–Recall Curve
+
+![PR curve](assets/pr_curve.png)
+
+### Sample Detections (validation set)
+
+![Validation predictions](assets/val_predictions.jpg)
+
 ---
 
 ## Quick Start
@@ -41,6 +61,8 @@ git clone https://github.com/aviamin/pyrosight.git
 cd pyrosight
 pip install -r requirements.txt
 ```
+
+> Model weights are not included in the repo. Download `best.pt` from the [Kaggle notebook output](https://www.kaggle.com/code/aviamin/fire-smoke-detection) and place it at `models/best.pt`.
 
 **Run inference on a video file:**
 ```bash
@@ -61,12 +83,14 @@ python app.py
 # download D-Fire dataset
 git clone https://github.com/gaiasd/DFireDataset.git data/DFire
 
-# train (GPU recommended — use Google Colab if needed)
+# train (GPU recommended — use Kaggle or Google Colab)
 python train.py --epochs 80 --batch 16
 
 # copy best weights
 cp runs/detect/pyrosight_v1/weights/best.pt models/best.pt
 ```
+
+Full training notebook: [kaggle.com/code/aviamin/fire-smoke-detection](https://www.kaggle.com/code/aviamin/fire-smoke-detection)
 
 ---
 
