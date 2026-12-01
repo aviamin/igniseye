@@ -1,6 +1,6 @@
 # IgnisEye
 
-**Real-time wildfire and smoke detection using YOLOv8n — built for aerial drone footage.**
+Real-time wildfire and smoke detection for aerial drone footage, using a fine-tuned YOLOv8n model.
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue?style=flat-square)
 ![YOLOv8](https://img.shields.io/badge/model-YOLOv8n-orange?style=flat-square)
@@ -12,9 +12,9 @@
 
 ---
 
-## How It Works
+## How it works
 
-IgnisEye fine-tunes a YOLOv8 Nano model on the D-Fire aerial dataset to detect two classes — `fire` and `smoke` — from video footage. Frames are processed in real time through an OpenCV pipeline. A Flask web interface lets you upload a video and watch annotated playback streamed back as MJPEG.
+IgnisEye fine-tunes a YOLOv8 Nano model on the D-Fire aerial dataset to detect two classes, `fire` and `smoke`, in video footage. An OpenCV pipeline processes frames in real time. A Flask web interface lets you upload a video and watch annotated playback streamed back as MJPEG.
 
 ```
 Video file → OpenCV frame loop → YOLOv8n inference
@@ -58,11 +58,11 @@ Trained on the D-Fire dataset (17,195 images, 60 epochs, T4 GPU). Evaluated on h
 
 ---
 
-## Quick Start
+## Quick start
 
 ```bash
-git clone https://github.com/aviamin/ignis-eye.git
-cd ignis-eye
+git clone https://github.com/aviamin/igniseye.git
+cd igniseye
 pip install -r requirements.txt
 ```
 
@@ -87,7 +87,7 @@ python app.py
 # download D-Fire dataset
 git clone https://github.com/gaiasd/DFireDataset.git data/DFire
 
-# train (GPU recommended — use Kaggle or Google Colab)
+# train (a GPU is recommended, e.g. Kaggle or Google Colab)
 python train.py --epochs 80 --batch 16
 
 # copy best weights
@@ -110,12 +110,12 @@ Produces a TFLite INT8 model (~1.5 MB) optimized for Raspberry Pi 4 inference.
 
 ## Dataset
 
-- **D-Fire** — Pedro Vinícius A. B. de Venâncio et al. — [github.com/gaiasd/DFireDataset](https://github.com/gaiasd/DFireDataset)  
+- **D-Fire**, Pedro Vinícius A. B. de Venâncio et al.: [github.com/gaiasd/DFireDataset](https://github.com/gaiasd/DFireDataset)  
   21,527 images · 2 classes (fire, smoke) · YOLO format
 
 ---
 
-## Future Work
+## Next steps
 
 - [ ] Raspberry Pi 4 deployment (on-device TFLite inference via Pi camera)
 - [ ] Radio telemetry ground station (send detection events from drone to laptop)
